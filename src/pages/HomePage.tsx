@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, AlertCircle, CheckCircle2, Calculator, Layers, GraduationCap, BarChart3 } from 'lucide-react';
+import { ArrowRight, AlertCircle, CheckCircle2, Calculator, Layers, GraduationCap, BarChart3, Sparkles } from 'lucide-react';
 import { ChapterData, UserProgressState } from '../types/course';
 import { UNITS } from '../data/units';
 import { computeChapterCompletion } from '../utils/storage';
@@ -66,7 +66,7 @@ export const HomePage: React.FC<HomePageProps> = ({ chapters, progress, onNaviga
         </div>
 
         {/* Quick tools */}
-        <div className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-5 gap-3">
           <button
             type="button"
             onClick={() => onNavigate({ kind: 'formulas' })}
@@ -102,8 +102,19 @@ export const HomePage: React.FC<HomePageProps> = ({ chapters, progress, onNaviga
           </button>
           <button
             type="button"
+            onClick={() => onNavigate({ kind: 'ai' })}
+            className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-purple-400 dark:hover:border-purple-500 bg-slate-50 dark:bg-slate-800/50 text-left transition-colors cursor-pointer"
+          >
+            <Sparkles className="w-5 h-5 text-purple-600 dark:text-purple-400 shrink-0" />
+            <div>
+              <div className="text-sm font-semibold">AI Topic Drill</div>
+              <div className="text-xs text-slate-500">Custom questions</div>
+            </div>
+          </button>
+          <button
+            type="button"
             onClick={() => onNavigate({ kind: 'progress' })}
-            className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-rose-400 dark:hover:border-rose-500 bg-slate-50 dark:bg-slate-800/50 text-left transition-colors cursor-pointer"
+            className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-rose-400 dark:hover:border-rose-500 bg-slate-50 dark:bg-slate-800/50 text-left transition-colors cursor-pointer col-span-2 sm:col-span-1"
           >
             <BarChart3 className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
             <div>

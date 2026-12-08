@@ -7,6 +7,7 @@ import { FormulaSheetPage } from './pages/FormulaSheetPage';
 import { FlashcardsPage } from './pages/FlashcardsPage';
 import { ExamModePage } from './pages/ExamModePage';
 import { ProgressPage } from './pages/ProgressPage';
+import { AiGeneratorPage } from './pages/AiGeneratorPage';
 import { ExamAttemptRecord, FlashcardGrade, UserProgressState } from './types/course';
 import {
   DEFAULT_PROGRESS,
@@ -162,12 +163,23 @@ export default function App() {
         />
       )}
 
+      {view.kind === 'ai' && (
+        <AiGeneratorPage
+          chapters={ALL_CHAPTERS}
+          progress={progress}
+          initialPrompt={view.initialPrompt}
+          onOpenChapter={openChapter}
+          onRecordPractice={handleRecordPractice}
+        />
+      )}
+
       {view.kind === 'progress' && (
         <ProgressPage
           chapters={ALL_CHAPTERS}
           progress={progress}
           onOpenChapter={openChapter}
           onOpenFlashcards={() => setView({ kind: 'flashcards' })}
+          onPracticeTopicsWithAI={(topicPrompt) => setView({ kind: 'ai', initialPrompt: topicPrompt })}
           onResetAll={handleResetAll}
         />
       )}

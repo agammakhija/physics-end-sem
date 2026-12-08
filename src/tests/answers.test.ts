@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import { ALL_CHAPTERS, ALL_QUESTIONS, CHAPTER_MAP } from '../data/chapters';
+import { generateQuestionsForTopics, matchTopicsToChapters } from '../utils/aiQuestionGenerator';
 import {
   analyzeSignificantFigures,
   axialStressStrain,
@@ -253,6 +254,28 @@ describe('Worked Examples Verified Against notes.md Values', () => {
       });
       ch.summary.definitions.forEach((d, i) => checkRichText(d, `${ch.id} summary.def[${i}]`));
       ch.summary.formulas.forEach((sf, i) => checkLatex(sf.latex, `${ch.id} summary[${i}]`));
+    }
+  });
+
+  it('AI topic matcher & generator produces valid KaTeX and finite answers for all 21 chapters', () => {
+    const matched = matchTopicsToChapters(
+      'Grashof inversions, projectile range, Kutzbach DOF, stress-strain, elastic collisions, gear ratios',
+    );
+    expect(matched.matchedChapterIds).toEqual(
+      expect.arrayContaining(['L17', 'L4', 'L15-16', 'L22', 'L10', 'L19']),
+    );
+
+    const allIds = ALL_CHAPTERS.map((c) => c.id);
+    const qs = generateQuestionsForTopics(allIds, ALL_CHAPTERS, 42, 'Mixed');
+    expect(qs.length).toBe(42);
+    for (const q of qs) {
+      if (q.type === 'numerical') {
+        expect(Number.isFinite(q.correctValue), `${q.id} must be finite`).toBe(true);
+      }
+      const matches = q.question.match(/\$[^$\n]+?\$/g) ?? [];
+      for (const m of matches) {
+        expect(() => katex.renderToString(m.slice(1, -1), { throwOnError: true, strict: false })).not.toThrow();
+      }
     }
   });
 });

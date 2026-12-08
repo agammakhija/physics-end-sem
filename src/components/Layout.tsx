@@ -11,6 +11,7 @@ import {
   X,
   Atom,
   AlertTriangle,
+  Sparkles,
 } from 'lucide-react';
 import { ChapterData } from '../types/course';
 
@@ -20,6 +21,7 @@ export type AppView =
   | { kind: 'formulas' }
   | { kind: 'flashcards' }
   | { kind: 'exam' }
+  | { kind: 'ai'; initialPrompt?: string }
   | { kind: 'progress' };
 
 interface LayoutProps {
@@ -48,6 +50,7 @@ export const Layout: React.FC<LayoutProps> = ({
     { id: 'formulas', label: 'Formula Sheet', icon: <Calculator className="w-4 h-4" /> },
     { id: 'flashcards', label: 'Flashcards', icon: <Layers className="w-4 h-4" /> },
     { id: 'exam', label: 'Exam Mode', icon: <GraduationCap className="w-4 h-4" /> },
+    { id: 'ai', label: 'AI Drill', icon: <Sparkles className="w-4 h-4" /> },
     { id: 'progress', label: 'Progress', icon: <BarChart3 className="w-4 h-4" /> },
   ];
 

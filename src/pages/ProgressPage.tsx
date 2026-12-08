@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, Layers, AlertTriangle, CheckCircle2, ArrowRight, Trash2 } from 'lucide-react';
+import { BarChart3, Layers, AlertTriangle, CheckCircle2, ArrowRight, Trash2, Sparkles } from 'lucide-react';
 import { ChapterData, UserProgressState } from '../types/course';
 import { computeChapterCompletion } from '../utils/storage';
 
@@ -8,6 +8,7 @@ interface ProgressPageProps {
   progress: UserProgressState;
   onOpenChapter: (chapterId: string) => void;
   onOpenFlashcards: () => void;
+  onPracticeTopicsWithAI: (topicPrompt: string) => void;
   onResetAll: () => void;
 }
 
@@ -16,6 +17,7 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
   progress,
   onOpenChapter,
   onOpenFlashcards,
+  onPracticeTopicsWithAI,
   onResetAll,
 }) => {
   const now = Date.now();
@@ -104,8 +106,17 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
 
       {/* Weakest 3 Topics */}
       <div className="rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50/70 dark:bg-amber-950/30 p-5 space-y-3">
-        <div className="font-bold text-sm sm:text-base flex items-center gap-2 text-amber-900 dark:text-amber-200">
-          <AlertTriangle className="w-4 h-4" /> Weakest 3 Topics to Focus On Next
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="font-bold text-sm sm:text-base flex items-center gap-2 text-amber-900 dark:text-amber-200">
+            <AlertTriangle className="w-4 h-4" /> Weakest 3 Topics to Focus On Next
+          </div>
+          <button
+            type="button"
+            onClick={() => onPracticeTopicsWithAI(weakest3.map((w) => `${w.ch.code} ${w.ch.shortTitle}`).join(', '))}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+          >
+            <Sparkles className="w-3.5 h-3.5" /> Drill These with AI
+          </button>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {weakest3.map((w) => (
