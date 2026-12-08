@@ -71,7 +71,7 @@ export interface TrapItem {
   why: string;
 }
 
-export type QuestionDifficulty = 'Easy' | 'Moderate';
+export type QuestionDifficulty = 'Easy' | 'Moderate' | 'Difficult';
 
 export interface McqOption {
   text: string;

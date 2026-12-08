@@ -50,7 +50,9 @@ export const PracticeSection: React.FC<PracticeSectionProps> = ({
                   className={`text-xs font-semibold px-2 py-0.5 rounded ${
                     q.difficulty === 'Easy'
                       ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
-                      : 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300'
+                      : q.difficulty === 'Moderate'
+                      ? 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300'
+                      : 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300'
                   }`}
                 >
                   {q.difficulty}

@@ -994,13 +994,13 @@ export async function generateWithGeminiApi(
     .join('\n');
 
   const systemPrompt = `You are a first-year B.Tech "Applied Physics — Mechanics behind Robotics" exam coach.
-Generate ${count} ${difficultyFilter === 'Mixed' ? 'Easy and Moderate' : difficultyFilter} practice questions ONLY on these user-requested topics: "${topicPrompt}".
+Generate ${count} ${difficultyFilter === 'Mixed' ? 'Easy, Moderate, and Difficult' : difficultyFilter} practice questions ONLY on these user-requested topics: "${topicPrompt}".
 Ground them strictly in these course chapters:
 ${contextSummary}
 
 Return ONLY a valid JSON array (no markdown fences) where each item is either:
-1) {"type":"mcq","chapterId":"${matchedChapters[0]?.id ?? 'L1'}","difficulty":"Easy"|"Moderate","question":"...","options":[{"text":"...","isCorrect":true,"explanation":"..."},{"text":"...","isCorrect":false,"explanation":"..."},{"text":"...","isCorrect":false,"explanation":"..."},{"text":"...","isCorrect":false,"explanation":"..."}]}
-2) {"type":"short","chapterId":"${matchedChapters[0]?.id ?? 'L1'}","difficulty":"Easy"|"Moderate","question":"...","modelAnswer":"...","checklist":["...","..."],"explanation":"..."}
+1) {"type":"mcq","chapterId":"${matchedChapters[0]?.id ?? 'L1'}","difficulty":"Easy"|"Moderate"|"Difficult","question":"...","options":[{"text":"...","isCorrect":true,"explanation":"..."},{"text":"...","isCorrect":false,"explanation":"..."},{"text":"...","isCorrect":false,"explanation":"..."},{"text":"...","isCorrect":false,"explanation":"..."}]}
+2) {"type":"short","chapterId":"${matchedChapters[0]?.id ?? 'L1'}","difficulty":"Easy"|"Moderate"|"Difficult","question":"...","modelAnswer":"...","checklist":["...","..."],"explanation":"..."}
 
 Use SI units everywhere. Use $...$ for inline LaTeX math.`;
 
@@ -1037,7 +1037,12 @@ Use SI units everywhere. Use $...$ for inline LaTeX math.`;
     const validCh = matchedChapters.some((c) => c.id === item.chapterId)
       ? item.chapterId
       : matchedChapters[0]?.id ?? 'L1';
-    const diff: QuestionDifficulty = item.difficulty === 'Moderate' ? 'Moderate' : 'Easy';
+    const diff: QuestionDifficulty =
+      item.difficulty === 'Difficult'
+        ? 'Difficult'
+        : item.difficulty === 'Moderate'
+        ? 'Moderate'
+        : 'Easy';
 
     if (item.type === 'short') {
       return {

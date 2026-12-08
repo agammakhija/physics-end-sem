@@ -39,10 +39,12 @@ describe('Course Coverage & Structure Verification', () => {
     expect(ALL_CHAPTERS.map((c) => c.id)).toEqual(expectedIds);
   });
 
-  it('has at least 8 practice questions per chapter and >= 60 total', () => {
+  it('has at least 8 practice questions per chapter, exactly 3 Difficult questions per chapter, and >= 60 total', () => {
     expect(ALL_QUESTIONS.length).toBeGreaterThanOrEqual(60);
     for (const ch of ALL_CHAPTERS) {
-      expect(ch.practiceQuestions.length).toBeGreaterThanOrEqual(8);
+      expect(ch.practiceQuestions.length).toBeGreaterThanOrEqual(11);
+      const difficultCount = ch.practiceQuestions.filter((q) => q.difficulty === 'Difficult').length;
+      expect(difficultCount, `${ch.id} should have exactly 3 Difficult questions`).toBe(3);
     }
   });
 

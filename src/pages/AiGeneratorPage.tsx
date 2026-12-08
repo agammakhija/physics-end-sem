@@ -45,7 +45,6 @@ export const AiGeneratorPage: React.FC<AiGeneratorPageProps> = ({
   onRecordPractice,
 }) => {
   const [topicInput, setTopicInput] = useState(initialPrompt);
-  const [count, setCount] = useState<5 | 10 | 15>(8 as unknown as 5 | 10 | 15);
   const [questionCount, setQuestionCount] = useState<5 | 10 | 15>(10);
   const [difficulty, setDifficulty] = useState<'Mixed' | QuestionDifficulty>('Mixed');
   const [useGemini, setUseGemini] = useState(false);
@@ -57,9 +56,6 @@ export const AiGeneratorPage: React.FC<AiGeneratorPageProps> = ({
     return generateQuestionsForTopics(m.matchedChapterIds, chapters, 5, 'Mixed');
   });
   const [solvedIds, setSolvedIds] = useState<string[]>([]);
-
-  void count;
-  void setCount;
 
   const match = useMemo(() => matchTopicsToChapters(topicInput), [topicInput]);
 
@@ -245,9 +241,10 @@ export const AiGeneratorPage: React.FC<AiGeneratorPageProps> = ({
                 onChange={(e) => setDifficulty(e.target.value as 'Mixed' | QuestionDifficulty)}
                 className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5"
               >
-                <option value="Mixed">Mixed (Easy + Moderate)</option>
+                <option value="Mixed">Mixed (All Levels)</option>
                 <option value="Easy">Easy</option>
                 <option value="Moderate">Moderate</option>
+                <option value="Difficult">Difficult</option>
               </select>
             </label>
           </div>
